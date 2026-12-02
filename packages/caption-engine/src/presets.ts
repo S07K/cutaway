@@ -93,6 +93,24 @@ export const CAPTION_PRESETS: CaptionPreset[] = [
     animationId: "core.captions.fade",
     positionY: 0.85,
   },
+  {
+    id: "core.captions.neon",
+    name: "Neon Glow",
+    fontFamily: "Inter",
+    fontSize: 76,
+    fontWeight: 800,
+    uppercase: true,
+    color: "#ffffff",
+    activeWordColor: "#00f0ff",
+    stroke: { enabled: true, color: "#000000", width: 6 },
+    // The glow: a cyan shadow with no vertical offset and a wide blur,
+    // so the active word (and the caption) halo instead of drop-shadowing.
+    shadow: { enabled: true, color: "#00f0ff", offsetY: 0, blur: 24 },
+    background: { enabled: false, color: "#000000", padding: 0, cornerRadius: 0 },
+    wordsPerBlock: 3,
+    animationId: "core.captions.pop",
+    positionY: 0.78,
+  },
 ];
 
 export const DEFAULT_CAPTION_PRESET_ID = "core.captions.tiktok";
