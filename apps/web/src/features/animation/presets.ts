@@ -52,6 +52,7 @@ export interface AnimationPreset {
 }
 
 const linear: Easing = { kind: "linear" };
+const easeIn: Easing = { kind: "ease-in" };
 const easeOut: Easing = { kind: "ease-out" };
 const easeInOut: Easing = { kind: "ease-in-out" };
 const spring: Easing = { kind: "spring", stiffness: 180, damping: 12, mass: 1 };
@@ -159,6 +160,80 @@ export const ANIMATION_PRESETS: AnimationPreset[] = [
         keyframes: [
           { at: 0.4, value: { mode: "absolute", scalar: 1 }, easing: easeInOut },
           { at: 1, value: { mode: "absolute", scalar: 0 }, easing: linear },
+        ],
+      },
+    ],
+  },
+  {
+    id: "core.zoom-in",
+    name: "Zoom In",
+    category: "in",
+    durationFrames: 24,
+    channels: [
+      {
+        // A gentler scale than Pop: start close to the resting size and settle
+        // into it without overshoot.
+        propertyId: "transform.scale",
+        keyframes: [
+          { at: 0, value: { mode: "multiply", scalar: 0.85 }, easing: easeOut },
+          { at: 1, value: { mode: "multiply", scalar: 1 }, easing: linear },
+        ],
+      },
+      {
+        propertyId: "appearance.opacity",
+        keyframes: [
+          { at: 0, value: { mode: "absolute", scalar: 0 }, easing: easeOut },
+          { at: 0.5, value: { mode: "absolute", scalar: 1 }, easing: linear },
+        ],
+      },
+    ],
+  },
+  {
+    id: "core.zoom-out",
+    name: "Zoom Out",
+    category: "out",
+    durationFrames: 24,
+    channels: [
+      {
+        propertyId: "transform.scale",
+        keyframes: [
+          { at: 0, value: { mode: "multiply", scalar: 1 }, easing: easeInOut },
+          { at: 1, value: { mode: "multiply", scalar: 0.85 }, easing: linear },
+        ],
+      },
+      {
+        propertyId: "appearance.opacity",
+        keyframes: [
+          { at: 0.5, value: { mode: "absolute", scalar: 1 }, easing: easeInOut },
+          { at: 1, value: { mode: "absolute", scalar: 0 }, easing: linear },
+        ],
+      },
+    ],
+  },
+  {
+    id: "core.bounce-in",
+    name: "Bounce In",
+    category: "in",
+    durationFrames: 30,
+    channels: [
+      {
+        // Drop in from above the resting position, then rebound with smaller
+        // hops until the clip settles exactly where it started.
+        propertyId: "transform.position",
+        keyframes: [
+          { at: 0, value: { mode: "offset", vec: { x: 0, y: -240 } }, easing: easeIn },
+          { at: 0.45, value: { mode: "offset", vec: { x: 0, y: 0 } }, easing: easeOut },
+          { at: 0.65, value: { mode: "offset", vec: { x: 0, y: -90 } }, easing: easeIn },
+          { at: 0.82, value: { mode: "offset", vec: { x: 0, y: 0 } }, easing: easeOut },
+          { at: 0.92, value: { mode: "offset", vec: { x: 0, y: -35 } }, easing: easeIn },
+          { at: 1, value: { mode: "offset", vec: { x: 0, y: 0 } }, easing: linear },
+        ],
+      },
+      {
+        propertyId: "appearance.opacity",
+        keyframes: [
+          { at: 0, value: { mode: "absolute", scalar: 0 }, easing: easeOut },
+          { at: 0.3, value: { mode: "absolute", scalar: 1 }, easing: linear },
         ],
       },
     ],
