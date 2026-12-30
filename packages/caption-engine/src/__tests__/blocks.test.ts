@@ -228,6 +228,16 @@ describe("caption presets", () => {
     expect(getCaptionPreset("core.captions.hormozi").wordsPerBlock).toBe(1);
   });
 
+  it("ships the Neon Glow preset with a cyan glow shadow", () => {
+    const preset = getCaptionPreset("core.captions.neon");
+    expect(preset.name).toBe("Neon Glow");
+    expect(preset.activeWordColor).toBe("#00f0ff");
+    expect(preset.shadow).toEqual({ enabled: true, color: "#00f0ff", offsetY: 0, blur: 24 });
+    expect(preset.stroke.enabled).toBe(true);
+    expect(preset.background.enabled).toBe(false);
+    expect(preset.wordsPerBlock).toBe(3);
+  });
+
   it("falls back to the default for an unknown id", () => {
     expect(getCaptionPreset("nope").id).toBe(DEFAULT_CAPTION_PRESET_ID);
   });
