@@ -21,10 +21,12 @@ import {
   EFFECT_HUE,
   EFFECT_INVERT,
   EFFECT_NOISE,
+  EFFECT_PIXELATE,
   EFFECT_SEPIA,
   EFFECT_VIGNETTE,
 } from "@cutaway/effects-engine";
 import { ChromaKeyFilter } from "./ChromaKeyFilter";
+import { PixelateFilter } from "./PixelateFilter";
 import { VignetteFilter } from "./VignetteFilter";
 import type { ResolvedMask } from "@cutaway/mask-engine";
 import type { Id, MediaAsset } from "@cutaway/types";
@@ -351,6 +353,8 @@ export class PixiSceneRenderer {
         return new NoiseFilter();
       case EFFECT_CHROMA:
         return new ChromaKeyFilter();
+      case EFFECT_PIXELATE:
+        return new PixelateFilter();
       case EFFECT_VIGNETTE:
         return new VignetteFilter();
       // Sepia, grayscale, invert, and hue are all one colour matrix; the update
@@ -371,6 +375,10 @@ export class PixiSceneRenderer {
       filter.strength = Number(effect.params.strength ?? 0) * 40;
     } else if (filter instanceof NoiseFilter) {
       filter.noise = Number(effect.params.amount ?? 0);
+    } else if (filter instanceof PixelateFilter) {
+      filter.size = Number(effect.params.size ?? 0.3);
+      const { width, height } = this.lastResolution;
+      if (width > 0 && height > 0) filter.aspect = width / height;
     } else if (filter instanceof VignetteFilter) {
       filter.amount = Number(effect.params.amount ?? 0.5);
       filter.radius = Number(effect.params.radius ?? 0.7);

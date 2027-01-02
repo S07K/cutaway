@@ -13,6 +13,7 @@ import type { EffectDefinition } from "@cutaway/types";
 
 export const EFFECT_BLUR = "core.blur.gaussian";
 export const EFFECT_NOISE = "core.stylize.noise";
+export const EFFECT_PIXELATE = "core.stylize.pixelate";
 export const EFFECT_CHROMA = "core.key.chroma";
 export const EFFECT_SEPIA = "core.color.sepia";
 export const EFFECT_GRAYSCALE = "core.color.grayscale";
@@ -56,6 +57,22 @@ export const BUILTIN_EFFECTS: EffectDefinition[] = [
       {
         key: "amount",
         label: "Amount",
+        type: "range",
+        defaultValue: 0.3,
+        min: 0,
+        max: 1,
+        step: 0.01,
+      },
+    ],
+  },
+  {
+    effectId: EFFECT_PIXELATE,
+    name: "Pixelate",
+    category: "Stylize",
+    params: [
+      {
+        key: "size",
+        label: "Size",
         type: "range",
         defaultValue: 0.3,
         min: 0,

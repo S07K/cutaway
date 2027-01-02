@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { EffectDefinition, EffectInstance } from "@cutaway/types";
 import { EffectRegistry } from "../registry";
-import { BUILTIN_EFFECTS, EFFECT_BLUR, EFFECT_VIGNETTE } from "../builtins";
+import { BUILTIN_EFFECTS, EFFECT_BLUR, EFFECT_PIXELATE, EFFECT_VIGNETTE } from "../builtins";
 import { defaultEffectParams, resolveEffects } from "../resolve";
 import { effectRegistry } from "../index";
 
@@ -58,6 +58,15 @@ describe("EffectRegistry", () => {
 describe("shared registry", () => {
   it("comes pre-seeded with the built-in effects", () => {
     expect(effectRegistry.get(EFFECT_BLUR)).toBeDefined();
+  });
+
+  it("registers pixelate with a size parameter", () => {
+    const pixelate = effectRegistry.get(EFFECT_PIXELATE);
+    expect(pixelate).toBeDefined();
+    expect(pixelate?.params.map((p) => p.key)).toEqual(["size"]);
+    expect(defaultEffectParams(pixelate!)).toEqual({
+      size: { type: "static", value: 0.3 },
+    });
   });
 
   it("registers chroma key with a colour parameter", () => {
