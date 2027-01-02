@@ -21,9 +21,11 @@ import {
   EFFECT_HUE,
   EFFECT_INVERT,
   EFFECT_NOISE,
+  EFFECT_PIXELATE,
   EFFECT_SEPIA,
 } from "@cutaway/effects-engine";
 import { ChromaKeyFilter } from "./ChromaKeyFilter";
+import { PixelateFilter } from "./PixelateFilter";
 import type { ResolvedMask } from "@cutaway/mask-engine";
 import type { Id, MediaAsset } from "@cutaway/types";
 import { MediaTextureCache } from "./MediaTextureCache";
@@ -349,6 +351,8 @@ export class PixiSceneRenderer {
         return new NoiseFilter();
       case EFFECT_CHROMA:
         return new ChromaKeyFilter();
+      case EFFECT_PIXELATE:
+        return new PixelateFilter();
       // Sepia, grayscale, invert, and hue are all one colour matrix; the update
       // step composes the right one from the effect id.
       case EFFECT_SEPIA:
@@ -367,6 +371,10 @@ export class PixiSceneRenderer {
       filter.strength = Number(effect.params.strength ?? 0) * 40;
     } else if (filter instanceof NoiseFilter) {
       filter.noise = Number(effect.params.amount ?? 0);
+    } else if (filter instanceof PixelateFilter) {
+      filter.size = Number(effect.params.size ?? 0.3);
+      const { width, height } = this.lastResolution;
+      if (width > 0 && height > 0) filter.aspect = width / height;
     } else if (filter instanceof ChromaKeyFilter) {
       filter.keyColor = hexToRgb(String(effect.params.color ?? "#00ff00"));
       filter.similarity = Number(effect.params.similarity ?? 0.4);
