@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { EffectDefinition, EffectInstance } from "@cutaway/types";
 import { EffectRegistry } from "../registry";
 import { BUILTIN_EFFECTS, EFFECT_BLUR, EFFECT_PIXELATE } from "../builtins";
+import { BUILTIN_EFFECTS, EFFECT_BLUR, EFFECT_VIGNETTE } from "../builtins";
 import { defaultEffectParams, resolveEffects } from "../resolve";
 import { effectRegistry } from "../index";
 
@@ -74,6 +75,17 @@ describe("shared registry", () => {
     expect(chroma).toBeDefined();
     expect(chroma?.params.find((p) => p.key === "color")?.type).toBe("color");
     expect(defaultEffectParams(chroma!).color).toEqual({ type: "static", value: "#00ff00" });
+  });
+
+  it("registers vignette with amount, radius and softness parameters", () => {
+    const vignette = effectRegistry.get(EFFECT_VIGNETTE);
+    expect(vignette).toBeDefined();
+    expect(vignette?.params.map((p) => p.key)).toEqual(["amount", "radius", "softness"]);
+    expect(defaultEffectParams(vignette!)).toEqual({
+      amount: { type: "static", value: 0.5 },
+      radius: { type: "static", value: 0.7 },
+      softness: { type: "static", value: 0.5 },
+    });
   });
 
   it("groups the colour effects under one category", () => {
