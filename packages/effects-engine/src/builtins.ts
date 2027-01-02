@@ -19,6 +19,7 @@ export const EFFECT_GRAYSCALE = "core.color.grayscale";
 export const EFFECT_INVERT = "core.color.invert";
 export const EFFECT_HUE = "core.color.hue";
 export const EFFECT_VIGNETTE = "core.stylize.vignette";
+export const EFFECT_SHARPEN = "core.stylize.sharpen";
 
 /** An "amount" range param (0..1), shared by the blend-strength colour effects. */
 const amountParam = {
@@ -119,6 +120,22 @@ export const BUILTIN_EFFECTS: EffectDefinition[] = [
       {
         key: "softness",
         label: "Softness",
+        type: "range",
+        defaultValue: 0.5,
+        min: 0,
+        max: 1,
+        step: 0.01,
+      },
+    ],
+  },
+  {
+    effectId: EFFECT_SHARPEN,
+    name: "Sharpen",
+    category: "Stylize",
+    params: [
+      {
+        key: "amount",
+        label: "Amount",
         type: "range",
         defaultValue: 0.5,
         min: 0,

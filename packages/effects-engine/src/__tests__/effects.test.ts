@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { EffectDefinition, EffectInstance } from "@cutaway/types";
 import { EffectRegistry } from "../registry";
-import { BUILTIN_EFFECTS, EFFECT_BLUR, EFFECT_VIGNETTE } from "../builtins";
+import { BUILTIN_EFFECTS, EFFECT_BLUR, EFFECT_VIGNETTE, EFFECT_SHARPEN } from "../builtins";
 import { defaultEffectParams, resolveEffects } from "../resolve";
 import { effectRegistry } from "../index";
 
@@ -58,6 +58,12 @@ describe("EffectRegistry", () => {
 describe("shared registry", () => {
   it("comes pre-seeded with the built-in effects", () => {
     expect(effectRegistry.get(EFFECT_BLUR)).toBeDefined();
+  });
+
+  it("registers sharpen with an amount parameter", () => {
+    const sharpen = effectRegistry.get(EFFECT_SHARPEN);
+    expect(sharpen).toBeDefined();
+    expect(sharpen?.params.find((p) => p.key === "amount")?.defaultValue).toBe(0.5);
   });
 
   it("registers chroma key with a colour parameter", () => {
