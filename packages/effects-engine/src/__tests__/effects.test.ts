@@ -1,12 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { EffectDefinition, EffectInstance } from "@cutaway/types";
 import { EffectRegistry } from "../registry";
-import {
-  BUILTIN_EFFECTS,
-  EFFECT_BLUR,
-  EFFECT_PIXELATE,
-  EFFECT_VIGNETTE,
-} from "../builtins";
+import { BUILTIN_EFFECTS, EFFECT_BLUR, EFFECT_PIXELATE, EFFECT_VIGNETTE } from "../builtins";
 import { defaultEffectParams, resolveEffects } from "../resolve";
 import { effectRegistry } from "../index";
 
